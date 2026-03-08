@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Barcode Scanner</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quagga/0.12.1/quagga.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, red, #888);
+      color: #fff;
+      text-align: center;
+    }
+
+    h2 {
+      margin-top: 20px;
+      text-shadow: 2px 2px 5px black;
+    }
+
+    #scanner-container {
+      width: 90%;
+      height: 300px;
+      margin: 20px auto;
+      border-radius: 10px;
+      box-shadow: 5px 5px 15px black;
+      background: linear-gradient(to bottom, #444, #222);
+    }
+
+    #result {
+      font-size: 20px;
+      margin-top: 15px;
+      text-shadow: 2px 2px 5px black;
+    }
+
+    .menu-btn {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      background: linear-gradient(to bottom right, #ff4d4d, #888);
+      color: white;
+      box-shadow: 4px 4px 10px black;
+      transition: transform 0.2s;
+    }
+
+    .menu-btn:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <h2>Barcode Scanner</h2>
+  <div id="scanner-container"></div>
+  <div id="result">Scan hasil akan muncul di sini</div>
+
+  <!-- Contoh tombol menu -->
+  <button class="menu-btn">Menu 1</button>
+  <button class="menu-btn">Menu 2</button>
+  <button class="menu-btn">Menu 3</button>
+
+  <script>
+    Quagga.init({
+      inputStream: {
+        type : "LiveStream",
+        target: document.querySelector('#scanner-container'),
+        constraints: {
+          facingMode: "environment"
+        }
+      },
+      decoder: {
+        readers: ["code_128_reader", "ean_reader", "ean_8_reader", "upc_reader"]
+      }
+    }, function(err) {
+        if (err) {
+            console.log(err);
+            return;
+        }
+        console.log("Scanner ready!");
+        Quagga.start();
+    });
+
+    Quagga.onDetected(function(data) {
+      document.getElementById('result').innerText = "Barcode: " + data.codeResult.code;
+    });
+  </script>
+</body>
+</html>
